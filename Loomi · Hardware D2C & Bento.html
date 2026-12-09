@@ -1,0 +1,718 @@
+<!DOCTYPE html><html lang="fr" class="scroll-smooth"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Loomi — La lumière qui dit ce qu&#39;il reste à faire (Hardware D2C &amp; Bento)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            canvas: '#FFFFFF',
+            pearl: '#F5F5F7',
+            ink: '#111113',
+            muted: '#55555E',
+            line: '#E5E5EA',
+            signalBlue: '#1D63DC',
+            signalGreen: '#15803D',
+            signalViolet: '#6D28D9',
+            signalAmber: '#B45309',
+            orange: '#FF5A1F',
+            coral: '#FF8A65',
+            lavender: '#B9B4F2',
+            sky: '#8FB8FF',
+            lime: '#E3EE8B'
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', '"Inter"', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@200..600,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; vertical-align: middle; }
+    /* DA : dégradés flous orange, corail, lavande, ciel, citron + grain marqué */
+    :root{--grain:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+    .mesh{position:relative;isolation:isolate;background:
+      radial-gradient(55% 70% at 50% 62%, #FF5A1F 0%, rgba(255,90,31,0) 70%),
+      radial-gradient(45% 60% at 18% 30%, #FF8A65 0%, rgba(255,138,101,0) 70%),
+      radial-gradient(50% 65% at 85% 25%, #B9B4F2 0%, rgba(185,180,242,0) 70%),
+      radial-gradient(40% 55% at 92% 90%, #8FB8FF 0%, rgba(143,184,255,0) 70%),
+      radial-gradient(40% 50% at 8% 95%, #E3EE8B 0%, rgba(227,238,139,0) 70%),
+      #F6E7DC}
+    .mesh::after{content:"";position:absolute;inset:0;pointer-events:none;background-image:var(--grain);opacity:.55;mix-blend-mode:overlay;border-radius:inherit;z-index:2}
+    .mesh-soft{position:relative;isolation:isolate;background:
+      radial-gradient(40% 60% at 10% 20%, rgba(255,138,101,.35), transparent 70%),
+      radial-gradient(40% 60% at 90% 15%, rgba(185,180,242,.45), transparent 70%),
+      radial-gradient(45% 60% at 80% 95%, rgba(227,238,139,.4), transparent 70%),
+      radial-gradient(40% 55% at 15% 90%, rgba(143,184,255,.35), transparent 70%),
+      #F7F4F1}
+    .mesh-soft::after{content:"";position:absolute;inset:0;pointer-events:none;background-image:var(--grain);opacity:.4;mix-blend-mode:overlay;z-index:0}
+    .mesh-soft>*{position:relative;z-index:1}
+    .mesh-dark{position:relative;isolation:isolate;overflow:hidden;background:
+      radial-gradient(50% 80% at 95% 100%, rgba(255,90,31,.85), transparent 70%),
+      radial-gradient(40% 70% at 70% 0%, rgba(185,180,242,.45), transparent 70%),
+      radial-gradient(35% 60% at 0% 100%, rgba(143,184,255,.3), transparent 70%),
+      #141215}
+    .mesh-dark::after{content:"";position:absolute;inset:0;pointer-events:none;background-image:var(--grain);opacity:.5;mix-blend-mode:overlay;z-index:0}
+    .mesh-dark>*{position:relative;z-index:1}
+    #loomi3d{position:absolute;inset:0;width:100%;height:100%;z-index:1;display:block}
+
+    /* Micro-interactions */
+    @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+    a.rounded-full,button.rounded-full{transition:transform .22s cubic-bezier(.2,.8,.2,1),box-shadow .22s,background-color .2s,color .2s,border-color .2s}
+    a.rounded-full:hover,button.rounded-full:hover{transform:translateY(-2px);box-shadow:0 10px 24px -10px rgba(255,90,31,.6)}
+    a.rounded-full:active,button.rounded-full:active{transform:translateY(0) scale(.96);box-shadow:none}
+    a:hover .material-symbols-outlined{animation:nudge .7s ease-in-out}
+    @keyframes nudge{0%,100%{transform:none}40%{transform:translateY(3px)}70%{transform:translateY(-1px)}}
+    header>div{transition:box-shadow .3s,transform .3s,background-color .3s}
+    header.scrolled>div{box-shadow:0 12px 30px -16px rgba(17,17,19,.35);transform:scale(.985)}
+    [data-reveal]{opacity:0;transform:translateY(20px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0s)}
+    [data-reveal].in{opacity:1;transform:none}
+    .feat-card .w-11{transition:background-color .3s,color .3s,transform .4s cubic-bezier(.3,1.6,.5,1)}
+    .feat.is-on .feat-card .w-11{background:#111113;color:#fff;transform:scale(1.12) rotate(-6deg)}
+    .pop{animation:pop .45s cubic-bezier(.3,1.6,.5,1)}
+    @keyframes pop{0%{transform:translateX(-50%) scale(.9)}100%{transform:translateX(-50%) scale(1)}}
+    .swap{animation:swap .45s cubic-bezier(.2,.8,.2,1)}
+    @keyframes swap{0%{opacity:0;transform:translateY(8px)}100%{opacity:1;transform:none}}
+    .pulse{animation:pulse .7s ease-out}
+    @keyframes pulse{0%{box-shadow:0 0 0 0 currentColor}100%{box-shadow:0 0 0 10px transparent}}
+    .shake{animation:shake .4s}
+    @keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+    .bar{transition:width 1.1s cubic-bezier(.2,.8,.2,1)}
+    #loomi-box{cursor:grab;touch-action:pan-y}#loomi-box.drag{cursor:grabbing}
+    .faq summary::-webkit-details-marker{display:none}
+    .faq summary:hover .faq-ico{background:#111113;color:#fff;border-color:#111113}
+    .faq-ico{transition:transform .35s cubic-bezier(.3,1.4,.5,1),background-color .2s,color .2s,border-color .2s}
+    .faq[open] .faq-ico{transform:rotate(45deg);background:#FF5A1F;color:#fff;border-color:#FF5A1F}
+    .faq-a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s cubic-bezier(.2,.8,.2,1)}
+    .faq-a>p{overflow:hidden;min-height:0}
+    .faq.opened .faq-a{grid-template-rows:1fr}
+    .mesh-fade{-webkit-mask-image:radial-gradient(closest-side,#000 35%,transparent 100%);mask-image:radial-gradient(closest-side,#000 35%,transparent 100%)}
+    #feat-view{mask-image:linear-gradient(transparent,#000 12%,#000 88%,transparent)}
+    .feat{transition:opacity .25s}
+    #feat-steps i{display:block;width:6px;height:6px;border-radius:9px;background:#11111333;transition:height .25s,background .25s}
+    #feat-steps i.on{height:22px;background:#111113}
+  </style>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Comment fonctionne Loomi ?", "acceptedAnswer": {"@type": "Answer", "text": "Dans l'application, le gérant du foyer programme les tâches, leur couleur et leurs horaires. À l'heure prévue, Loomi s'allume de la bonne couleur. Celui qui fait la tâche scanne sa carte ou son téléphone, et Loomi passe à la suivante."}}, {"@type": "Question", "name": "Pour qui Loomi est-il pensé ?", "acceptedAnswer": {"@type": "Answer", "text": "D'abord pour les familles avec enfants, puis pour les couples. Il sert à tous ceux qui partagent une maison et veulent que les tâches ne reposent plus sur une seule personne."}}, {"@type": "Question", "name": "Faut-il un téléphone pour chaque membre de la famille ?", "acceptedAnswer": {"@type": "Answer", "text": "Non. Ceux qui n'ont pas de téléphone utilisent une carte NFC personnelle. Pour rejoindre le foyer, il suffit de scanner un QR code."}}, {"@type": "Question", "name": "Qui décide qui fait quoi ?", "acceptedAnswer": {"@type": "Answer", "text": "Personne n'est désigné. Loomi montre ce qu'il y a à faire, et la personne disponible s'en charge. Son nom est enregistré quand elle scanne sa carte."}}, {"@type": "Question", "name": "Loomi vérifie-t-il que la tâche est vraiment faite ?", "acceptedAnswer": {"@type": "Answer", "text": "Non. Scanner sa carte, c'est dire « je l'ai fait », pas le prouver. Loomi indique ce qui est prévu et ne surveille personne."}}, {"@type": "Question", "name": "Les points, c'est une compétition ?", "acceptedAnswer": {"@type": "Answer", "text": "Non. Les points sont pondérés selon la pénibilité de chaque tâche et montrent la part de la charge portée par chacun. Il n'y a ni classement ni podium, et le foyer peut désactiver les points."}}, {"@type": "Question", "name": "Et pour les personnes malvoyantes ?", "acceptedAnswer": {"@type": "Answer", "text": "Loomi émet un signal sonore et une courte annonce vocale, comme « Il est temps d'aérer le salon ». La répétition se règle dans l'application."}}, {"@type": "Question", "name": "La lumière reste-t-elle allumée toute la journée ?", "acceptedAnswer": {"@type": "Answer", "text": "Non. Loomi se met en veille quand aucune tâche n'est prévue. La luminosité et le volume se règlent dans l'application."}}, {"@type": "Question", "name": "Combien coûte Loomi et quand sort-il ?", "acceptedAnswer": {"@type": "Answer", "text": "Le prix et la date de lancement ne sont pas encore fixés. Laissez votre e-mail pour être prévenu dès l'ouverture."}}]}</script>
+</head>
+<body class="min-h-[1024px] bg-canvas text-ink font-sans antialiased" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Floating Pill Header -->
+  <header class="sticky top-4 z-30 px-4 sm:px-6">
+    <div class="max-w-5xl mx-auto h-14 px-5 rounded-full bg-canvas/95 backdrop-blur border border-line shadow-sm flex items-center justify-between gap-4">
+      <a href="#" class="flex items-center gap-2.5 font-bold text-lg tracking-tight text-ink">
+        <span class="w-6 h-2 rounded-full inline-block bg-gradient-to-r from-orange via-coral to-lavender" aria-hidden="true"></span>
+        <span>loomi</span>
+      </a>
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-muted">
+        <a href="#soiree" class="hover:text-ink transition-colors">Une soirée</a>
+        <a href="#objet" class="hover:text-ink transition-colors">L&#39;objet</a>
+        <a href="#foyer" class="hover:text-ink transition-colors">L&#39;application</a>
+        <a href="#faq" class="hover:text-ink transition-colors">FAQ</a>
+      </nav>
+      <a href="#prevenu" class="inline-flex items-center justify-center rounded-full bg-ink text-canvas px-4 py-2 text-xs sm:text-sm font-semibold hover:bg-orange transition-colors">
+        Être prévenu
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Centered D2C Product Hero -->
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 pt-8 pb-4">
+      <div class="mesh-soft rounded-3xl border border-line px-6 py-16 lg:py-24">
+      <div class="max-w-3xl mx-auto text-center flex flex-col items-center gap-5">
+        
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-tight text-ink text-balance">
+          La lumière qui dit ce qu&#39;il reste à faire à la maison.
+        </h1>
+        <p class="text-lg text-muted leading-relaxed max-w-2xl text-pretty">
+          Loomi s&#39;allume de la couleur de la tâche à faire. Celui qui s&#39;en charge scanne sa carte ou son téléphone. Moins de charge mentale, plus de place pour la vie de famille.
+        </p>
+        <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+          <a href="#prevenu" class="inline-flex items-center justify-center rounded-full bg-ink text-canvas px-7 py-3.5 text-sm font-semibold hover:bg-orange transition-colors">
+            Être prévenu du lancement
+          </a>
+          <a href="#soiree" class="inline-flex items-center gap-2 rounded-full bg-pearl border border-line text-ink px-6 py-3.5 text-sm font-semibold hover:border-ink transition-colors">
+            <span>Voir une soirée chez les Martin</span>
+            <span class="material-symbols-outlined text-base">arrow_downward</span>
+          </a>
+        </div>
+      </div>
+
+      </div>
+    </section>
+
+    <!-- Bento Grid: The Object -->
+    <section id="objet" class="border-t border-line">
+      <div class="max-w-6xl mx-auto px-6 pt-16 lg:pt-24">
+      <div class="max-w-2xl mb-12">
+        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-ink text-balance">
+          Un objet de buffet, pas un écran de plus.
+        </h2>
+        <p class="mt-3 text-lg text-muted text-pretty">
+          Pensé pour le salon, l&#39;entrée ou la cuisine. Une lumière, une carte, un bouton : toute la famille comprend dès le premier soir.
+        </p>
+      </div>
+      </div>
+      <!-- Bloc épinglé : l'objet reste à gauche, les features défilent à droite -->
+      <div id="feat-wrap" class="relative" style="height:400vh">
+        <div class="sticky top-0 h-screen pt-24 pb-6">
+          <div class="max-w-6xl mx-auto px-4 sm:px-6 h-full grid grid-rows-[44%_1fr] sm:grid-rows-1 sm:grid-cols-2 gap-4 sm:gap-8">
+            <div id="loomi-box" class="relative min-h-0">
+              <div class="mesh mesh-fade absolute inset-0"></div>
+              <canvas id="loomi3d" aria-label="Loomi en 3D, qui tourne sur lui-même pendant le défilement"></canvas>
+              <div class="absolute left-1/2 -translate-x-1/2 bottom-2 z-[3] flex items-center gap-2.5 rounded-full bg-canvas/85 backdrop-blur whitespace-nowrap px-4 py-2.5 text-sm font-medium text-ink max-w-[calc(100%-2rem)]">
+                <span id="hero-dot" class="w-2.5 h-2.5 rounded-full shrink-0" style="background:#4F8BFF"></span>
+                <span id="hero-cap">Bleu : la vaisselle</span>
+              </div>
+            </div>
+            <div id="feat-view" class="relative min-h-0 overflow-hidden">
+              <div id="feat-list" class="absolute inset-x-0 top-0 sm:pr-6 flex flex-col gap-5 will-change-transform">
+          <article class="feat" data-i="0">
+            <div class="feat-card w-full bg-canvas rounded-3xl border border-line p-6 sm:p-8 shadow-sm">
+              <div class="w-11 h-11 rounded-2xl bg-pearl border border-line flex items-center justify-center text-ink">
+                <span class="material-symbols-outlined">light_mode</span>
+              </div>
+              <span class="mt-6 block text-xs font-semibold text-signalBlue uppercase tracking-wider">Lumière colorée</span>
+              <h3 class="mt-2 text-2xl sm:text-3xl font-bold text-ink">Une couleur par tâche</h3>
+              <p class="mt-3 text-muted text-base leading-relaxed max-w-md">Chaque tâche garde toujours la même couleur. Loomi s&#39;allume à l&#39;heure prévue dans l&#39;application et reste discret le reste du temps.</p>
+            </div>
+          </article>
+          <article class="feat" data-i="1">
+            <div class="feat-card w-full bg-canvas rounded-3xl border border-line p-6 sm:p-8 shadow-sm">
+              <div class="w-11 h-11 rounded-2xl bg-pearl border border-line flex items-center justify-center text-ink">
+                <span class="material-symbols-outlined">contactless</span>
+              </div>
+              <span class="mt-6 block text-xs font-semibold text-signalGreen uppercase tracking-wider">Validation</span>
+              <h3 class="mt-2 text-2xl sm:text-3xl font-bold text-ink">Une carte ou un téléphone</h3>
+              <p class="mt-3 text-muted text-base leading-relaxed max-w-md">Celui qui a fait la tâche pose sa carte NFC ou son téléphone sur Loomi. Un son confirme, sa participation est enregistrée et Loomi passe à la suite.</p>
+            </div>
+          </article>
+          <article class="feat" data-i="2">
+            <div class="feat-card w-full bg-canvas rounded-3xl border border-line p-6 sm:p-8 shadow-sm">
+              <div class="w-11 h-11 rounded-2xl bg-pearl border border-line flex items-center justify-center text-ink">
+                <span class="material-symbols-outlined">skip_next</span>
+              </div>
+              <span class="mt-6 block text-xs font-semibold text-signalViolet uppercase tracking-wider">Bouton</span>
+              <h3 class="mt-2 text-2xl sm:text-3xl font-bold text-ink">Une tâche à reporter ?</h3>
+              <p class="mt-3 text-muted text-base leading-relaxed max-w-md">Un appui sur le bouton la met de côté et affiche la suivante.</p>
+            </div>
+          </article>
+          <article class="feat" data-i="3">
+            <div class="feat-card w-full bg-canvas rounded-3xl border border-line p-6 sm:p-8 shadow-sm">
+              <div class="w-11 h-11 rounded-2xl bg-pearl border border-line flex items-center justify-center text-ink">
+                <span class="material-symbols-outlined">graphic_eq</span>
+              </div>
+              <span class="mt-6 block text-xs font-semibold text-orange uppercase tracking-wider">Accessibilité</span>
+              <h3 class="mt-2 text-2xl sm:text-3xl font-bold text-ink">Un son et une voix</h3>
+              <p class="mt-3 text-muted text-base leading-relaxed max-w-md">Pour les personnes malvoyantes : un signal sonore et une annonce courte, comme « Il est temps d&#39;aérer le salon », répétée au rythme choisi.</p>
+            </div>
+          </article>
+              </div>
+              <div id="feat-steps" class="absolute right-0 top-1/2 -translate-y-1/2 hidden sm:flex flex-col gap-2" aria-hidden="true"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Scrubber: Evening Story -->
+    <section id="soiree" class="mesh-soft border-y border-line py-20 lg:py-28">
+      <div class="max-w-5xl mx-auto px-6">
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-ink">Une soirée chez les Martin</h2>
+          <p class="mt-3 text-muted text-base">
+            Parcourez la soirée pour voir comment les tâches se partagent.
+          </p>
+        </div>
+
+        <!-- Segmented Time Tabs -->
+        <div class="flex flex-wrap justify-center gap-2 mb-8" role="tablist" aria-label="Moments de la soirée">
+          <button type="button" data-idx="0" class="bento-tab rounded-full px-5 py-2.5 text-sm font-semibold tabular-nums transition-colors bg-ink text-canvas">18 h 42</button>
+          <button type="button" data-idx="1" class="bento-tab rounded-full px-5 py-2.5 text-sm font-semibold tabular-nums transition-colors bg-canvas text-ink border border-line hover:border-ink">19 h 05</button>
+          <button type="button" data-idx="2" class="bento-tab rounded-full px-5 py-2.5 text-sm font-semibold tabular-nums transition-colors bg-canvas text-ink border border-line hover:border-ink">19 h 31</button>
+          <button type="button" data-idx="3" class="bento-tab rounded-full px-5 py-2.5 text-sm font-semibold tabular-nums transition-colors bg-canvas text-ink border border-line hover:border-ink">20 h 10</button>
+          <button type="button" data-idx="4" class="bento-tab rounded-full px-5 py-2.5 text-sm font-semibold tabular-nums transition-colors bg-canvas text-ink border border-line hover:border-ink">20 h 45</button>
+          <button type="button" data-idx="5" class="bento-tab rounded-full px-5 py-2.5 text-sm font-semibold tabular-nums transition-colors bg-canvas text-ink border border-line hover:border-ink">21 h 30</button>
+        </div>
+
+        <!-- Active Stage Card -->
+        <div class="bg-canvas rounded-3xl border border-line p-8 sm:p-10 grid md:grid-cols-12 gap-8 items-center shadow-sm">
+          <div class="md:col-span-7 flex flex-col gap-3">
+            <div class="inline-flex items-center gap-2 text-xs font-semibold text-muted uppercase tracking-wider">
+              <span id="scrubber-dot" class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
+              <span id="scrubber-badge">Début de soirée</span>
+            </div>
+            <h3 id="scrubber-title" class="text-2xl sm:text-3xl font-bold text-ink leading-tight">
+              La table est débarrassée. Reste la vaisselle.
+            </h3>
+            <p id="scrubber-desc" class="text-muted text-base leading-relaxed">
+              Chez les Martin, c&#39;est souvent Claire qui pense à tout pour tout le monde. Le plus lourd n&#39;est pas de faire les tâches, c&#39;est d&#39;y penser sans arrêt. Voici la même soirée avec Loomi.
+            </p>
+          </div>
+          <div class="md:col-span-5 bg-pearl rounded-2xl border border-line p-6 flex flex-col gap-4">
+            <div class="flex items-center justify-between text-xs font-semibold text-muted">
+              <span>SUR LE BUFFET</span>
+              <span id="scrubber-time" class="tabular-nums text-ink">18 h 42</span>
+            </div>
+            <div id="scrubber-led" class="h-3 w-full rounded-full bg-amber-400 transition-colors duration-300"></div>
+            <div class="flex items-center justify-between text-sm font-medium text-ink pt-1">
+              <span id="scrubber-status">3 tâches ce soir</span>
+              <span id="scrubber-points" class="text-muted tabular-nums">Claire · Marc · Léa · Tom</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- D2C Launch Banner -->
+    <section id="prevenu" class="max-w-6xl mx-auto px-6 pt-20">
+      <div class="mesh-dark text-canvas rounded-3xl p-8 sm:p-12 lg:p-16 grid lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-6">
+          <h2 class="text-3xl sm:text-4xl font-bold tracking-tight leading-tight text-balance">
+            Et chez vous, qui fait la vaisselle ce soir ?
+          </h2>
+          <p class="mt-3 text-canvas/75 text-base">
+            Laissez votre e-mail pour être prévenu du lancement de Loomi.
+          </p>
+        </div>
+        <div class="lg:col-span-6">
+          <form id="waitlist-c3" class="flex flex-col gap-3">
+            <div class="flex flex-col sm:flex-row gap-3">
+              <label for="email-c3" class="sr-only">Adresse e-mail</label>
+              <input id="email-c3" type="email" required placeholder="vous@exemple.fr" autocomplete="email" class="flex-1 rounded-full border border-canvas/20 bg-canvas/10 px-5 py-3.5 text-sm text-canvas placeholder:text-canvas/50 focus:border-canvas focus:ring-0">
+              <button id="send-c3" type="submit" class="rounded-full bg-canvas text-ink px-7 py-3.5 text-sm font-semibold hover:bg-orange hover:text-canvas transition-colors shrink-0">
+                Être prévenu du lancement
+              </button>
+            </div>
+            <p id="ok-c3" class="text-sm font-medium text-emerald-400 min-h-[1.25rem]" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- App Dual-View Bento -->
+    <section id="foyer" class="max-w-6xl mx-auto px-6 pt-20 pb-12 lg:pt-24">
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="bg-pearl rounded-3xl border border-line p-8 flex flex-col justify-between gap-8">
+          <div>
+            <span class="text-xs font-semibold text-signalBlue uppercase tracking-wider">L&#39;application</span>
+            <h2 class="mt-2 text-2xl sm:text-3xl font-bold text-ink">Claire programme la semaine, une fois</h2>
+            <p class="mt-3 text-muted leading-relaxed">
+              Elle crée les tâches, leur couleur et leurs horaires. Elle ne désigne personne : celui qui est disponible s&#39;en charge. Le reste de la famille rejoint le foyer en scannant un QR code.
+            </p>
+          </div>
+          <div class="bg-canvas rounded-2xl border border-line p-5">
+            <div class="flex items-center justify-between pb-3 border-b border-line text-xs font-semibold text-muted">
+              <span>ROUTINE DU LUNDI</span>
+              <span class="text-ink">Foyer Martin</span>
+            </div>
+            <div class="divide-y divide-line text-sm">
+              <div class="py-3 flex items-center justify-between">
+                <span class="inline-flex items-center gap-2.5 font-semibold text-ink"><i class="w-2.5 h-2.5 rounded-full bg-orange"></i>Aérer les chambres</span>
+                <span class="text-muted tabular-nums">17 h 00</span>
+              </div>
+              <div class="py-3 flex items-center justify-between">
+                <span class="inline-flex items-center gap-2.5 font-semibold text-ink"><i class="w-2.5 h-2.5 rounded-full bg-signalBlue"></i>Vaisselle</span>
+                <span class="text-muted tabular-nums">19 h 05</span>
+              </div>
+              <div class="py-3 flex items-center justify-between">
+                <span class="inline-flex items-center gap-2.5 font-semibold text-ink"><i class="w-2.5 h-2.5 rounded-full bg-signalViolet"></i>Linge</span>
+                <span class="text-muted tabular-nums">20 h 10</span>
+              </div>
+              <div class="py-3 flex items-center justify-between">
+                <span class="inline-flex items-center gap-2.5 font-semibold text-ink"><i class="w-2.5 h-2.5 rounded-full bg-signalGreen"></i>Poubelles</span>
+                <span class="text-muted tabular-nums">20 h 15</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-pearl rounded-3xl border border-line p-8 flex flex-col justify-between gap-8">
+          <div>
+            <span class="text-xs font-semibold text-signalGreen uppercase tracking-wider">Points, sans podium</span>
+            <h2 class="mt-2 text-2xl sm:text-3xl font-bold text-ink">La charge devient visible</h2>
+            <p class="mt-3 text-muted leading-relaxed">
+              Chaque tâche rapporte des points, selon sa pénibilité. On voit la part portée par chacun, pour en parler en famille, sans chercher à être premier. Les points se désactivent si le foyer préfère.
+            </p>
+          </div>
+          <div class="bg-canvas rounded-2xl border border-line p-5">
+            <div class="flex items-center justify-between pb-3 border-b border-line text-xs font-semibold text-muted">
+              <span>PART DE LA CHARGE CETTE SEMAINE</span>
+              <span class="text-ink">Exemple</span>
+            </div>
+            <div class="divide-y divide-line text-sm">
+              <div class="py-3">
+                <div class="flex items-center justify-between"><span class="font-semibold text-ink">Claire</span><span class="text-muted tabular-nums">34 %</span></div>
+                <div class="mt-2 h-1.5 rounded-full bg-pearl"><div class="bar h-full rounded-full bg-gradient-to-r from-coral to-orange" data-w="34" style="width:34%"></div></div>
+              </div>
+              <div class="py-3">
+                <div class="flex items-center justify-between"><span class="font-semibold text-ink">Marc</span><span class="text-muted tabular-nums">28 %</span></div>
+                <div class="mt-2 h-1.5 rounded-full bg-pearl"><div class="bar h-full rounded-full bg-gradient-to-r from-coral to-orange" data-w="28" style="width:28%"></div></div>
+              </div>
+              <div class="py-3">
+                <div class="flex items-center justify-between"><span class="font-semibold text-ink">Léa</span><span class="text-muted tabular-nums">22 %</span></div>
+                <div class="mt-2 h-1.5 rounded-full bg-pearl"><div class="bar h-full rounded-full bg-gradient-to-r from-coral to-orange" data-w="22" style="width:22%"></div></div>
+              </div>
+              <div class="py-3">
+                <div class="flex items-center justify-between"><span class="font-semibold text-ink">Tom</span><span class="text-muted tabular-nums">16 %</span></div>
+                <div class="mt-2 h-1.5 rounded-full bg-pearl"><div class="bar h-full rounded-full bg-gradient-to-r from-coral to-orange" data-w="16" style="width:16%"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="max-w-3xl mx-auto px-6 pt-8 pb-16 lg:pb-20">
+      <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-ink text-balance" data-reveal>Questions fréquentes</h2>
+      <div class="mt-8 border-t border-line">
+          <details class="faq group border-b border-line" data-reveal>
+            <summary class="flex items-center justify-between gap-6 py-5 cursor-pointer list-none text-lg font-semibold text-ink">
+              <span>Comment fonctionne Loomi ?</span>
+              <span class="faq-ico shrink-0 w-9 h-9 rounded-full border border-line flex items-center justify-center" aria-hidden="true"><span class="material-symbols-outlined text-xl">add</span></span>
+            </summary>
+            <div class="faq-a"><p class="pb-6 pr-12 text-muted leading-relaxed">Dans l&#39;application, le gérant du foyer programme les tâches, leur couleur et leurs horaires. À l&#39;heure prévue, Loomi s&#39;allume de la bonne couleur. Celui qui fait la tâche scanne sa carte ou son téléphone, et Loomi passe à la suivante.</p></div>
+          </details>
+          <details class="faq group border-b border-line" data-reveal>
+            <summary class="flex items-center justify-between gap-6 py-5 cursor-pointer list-none text-lg font-semibold text-ink">
+              <span>Pour qui Loomi est-il pensé ?</span>
+              <span class="faq-ico shrink-0 w-9 h-9 rounded-full border border-line flex items-center justify-center" aria-hidden="true"><span class="material-symbols-outlined text-xl">add</span></span>
+            </summary>
+            <div class="faq-a"><p class="pb-6 pr-12 text-muted leading-relaxed">D&#39;abord pour les familles avec enfants, puis pour les couples. Il sert à tous ceux qui partagent une maison et veulent que les tâches ne reposent plus sur une seule personne.</p></div>
+          </details>
+          <details class="faq group border-b border-line" data-reveal>
+            <summary class="flex items-center justify-between gap-6 py-5 cursor-pointer list-none text-lg font-semibold text-ink">
+              <span>Faut-il un téléphone pour chaque membre de la famille ?</span>
+              <span class="faq-ico shrink-0 w-9 h-9 rounded-full border border-line flex items-center justify-center" aria-hidden="true"><span class="material-symbols-outlined text-xl">add</span></span>
+            </summary>
+            <div class="faq-a"><p class="pb-6 pr-12 text-muted leading-relaxed">Non. Ceux qui n&#39;ont pas de téléphone utilisent une carte NFC personnelle. Pour rejoindre le foyer, il suffit de scanner un QR code.</p></div>
+          </details>
+          <details class="faq group border-b border-line" data-reveal>
+            <summary class="flex items-center justify-between gap-6 py-5 cursor-pointer list-none text-lg font-semibold text-ink">
+              <span>Qui décide qui fait quoi ?</span>
+              <span class="faq-ico shrink-0 w-9 h-9 rounded-full border border-line flex items-center justify-center" aria-hidden="true"><span class="material-symbols-outlined text-xl">add</span></span>
+            </summary>
+            <div class="faq-a"><p class="pb-6 pr-12 text-muted leading-relaxed">Personne n&#39;est désigné. Loomi montre ce qu&#39;il y a à faire, et la personne disponible s&#39;en charge. Son nom est enregistré quand elle scanne sa carte.</p></div>
+          </details>
+          <details class="faq group border-b border-line" data-reveal>
+            <summary class="flex items-center justify-between gap-6 py-5 cursor-pointer list-none text-lg font-semibold text-ink">
+              <span>Loomi vérifie-t-il que la tâche est vraiment faite ?</span>
+              <span class="faq-ico shrink-0 w-9 h-9 rounded-full border border-line flex items-center justify-center" aria-hidden="true"><span class="material-symbols-outlined text-xl">add</span></span>
+            </summary>
+            <div class="faq-a"><p class="pb-6 pr-12 text-muted leading-relaxed">Non. Scanner sa carte, c&#39;est dire « je l&#39;ai fait », pas le prouver. Loomi indique ce qui est prévu et ne surveille personne.</p></div>
+          </details>
+          <details class="faq group border-b border-line" data-reveal>
+            <summary class="flex items-center justify-between gap-6 py-5 cursor-pointer list-none text-lg font-semibold text-ink">
+              <span>Les points, c&#39;est une compétition ?</span>
+              <span class="faq-ico shrink-0 w-9 h-9 rounded-full border border-line flex items-center justify-center" aria-hidden="true"><span class="material-symbols-outlined text-xl">add</span></span>
+            </summary>
+            <div class="faq-a"><p class="pb-6 pr-12 text-muted leading-relaxed">Non. Les points sont pondérés selon la pénibilité de chaque tâche et montrent la part de la charge portée par chacun. Il n&#39;y a ni classement ni podium, et le foyer peut désactiver les points.</p></div>
+          </details>
+          <details class="faq group border-b border-line" data-reveal>
+            <summary class="flex items-center justify-between gap-6 py-5 cursor-pointer list-none text-lg font-semibold text-ink">
+              <span>Et pour les personnes malvoyantes ?</span>
+              <span class="faq-ico shrink-0 w-9 h-9 rounded-full border border-line flex items-center justify-center" aria-hidden="true"><span class="material-symbols-outlined text-xl">add</span></span>
+            </summary>
+            <div class="faq-a"><p class="pb-6 pr-12 text-muted leading-relaxed">Loomi émet un signal sonore et une courte annonce vocale, comme « Il est temps d&#39;aérer le salon ». La répétition se règle dans l&#39;application.</p></div>
+          </details>
+          <details class="faq group border-b border-line" data-reveal>
+            <summary class="flex items-center justify-between gap-6 py-5 cursor-pointer list-none text-lg font-semibold text-ink">
+              <span>La lumière reste-t-elle allumée toute la journée ?</span>
+              <span class="faq-ico shrink-0 w-9 h-9 rounded-full border border-line flex items-center justify-center" aria-hidden="true"><span class="material-symbols-outlined text-xl">add</span></span>
+            </summary>
+            <div class="faq-a"><p class="pb-6 pr-12 text-muted leading-relaxed">Non. Loomi se met en veille quand aucune tâche n&#39;est prévue. La luminosité et le volume se règlent dans l&#39;application.</p></div>
+          </details>
+          <details class="faq group border-b border-line" data-reveal>
+            <summary class="flex items-center justify-between gap-6 py-5 cursor-pointer list-none text-lg font-semibold text-ink">
+              <span>Combien coûte Loomi et quand sort-il ?</span>
+              <span class="faq-ico shrink-0 w-9 h-9 rounded-full border border-line flex items-center justify-center" aria-hidden="true"><span class="material-symbols-outlined text-xl">add</span></span>
+            </summary>
+            <div class="faq-a"><p class="pb-6 pr-12 text-muted leading-relaxed">Le prix et la date de lancement ne sont pas encore fixés. Laissez votre e-mail pour être prévenu dès l&#39;ouverture.</p></div>
+          </details>
+      </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="max-w-6xl mx-auto px-6 pb-20 text-center">
+      <a href="#prevenu" class="inline-flex items-center justify-center rounded-full bg-ink text-canvas px-7 py-3.5 text-sm font-semibold hover:bg-orange transition-colors">
+        Être prévenu du lancement
+      </a>
+    </section>
+  </main>
+
+  <footer class="border-t border-line py-8 text-sm text-muted">
+    <div class="max-w-6xl mx-auto px-6 flex flex-wrap items-center justify-between gap-4">
+      <span>Loomi, par Luminésens. La lumière qui dit ce qu&#39;il reste à faire à la maison.</span>
+      <div class="flex items-center gap-6">
+        <a href="#" class="hover:text-ink transition-colors">Mentions légales</a>
+        <a href="#" class="hover:text-ink transition-colors">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const moments = [
+      { time: '18 h 42', badge: 'Début de soirée', dot: 'bg-amber-500', led: 'bg-amber-400', title: 'La table est débarrassée. Reste la vaisselle.', desc: "Chez les Martin, c'est souvent Claire qui pense à tout pour tout le monde. Le plus lourd n'est pas de faire les tâches, c'est d'y penser sans arrêt. Voici la même soirée avec Loomi.", status: '3 tâches ce soir', points: 'Claire · Marc · Léa · Tom' },
+      { time: '19 h 05', badge: 'Lumière bleue', dot: 'bg-signalBlue', led: 'bg-signalBlue', title: "Loomi s'allume en bleu.", desc: "Le bleu, c'est la vaisselle. Claire l'a programmé dimanche dans l'application. Personne n'a besoin de le rappeler : ça se voit depuis le canapé.", status: 'Vaisselle à faire', points: 'Visible du canapé' },
+      { time: '19 h 31', badge: 'Carte scannée', dot: 'bg-signalGreen', led: 'bg-signalBlue', title: 'Léa scanne sa carte.', desc: "Loomi émet un son, enregistre que Léa a fait la vaisselle et passe à la tâche suivante.", status: 'Vaisselle faite', points: 'Léa +10 pts' },
+      { time: '20 h 10', badge: 'Tâche reportée', dot: 'bg-signalGreen', led: 'bg-emerald-500', title: 'Tom reporte le linge.', desc: "Il finit ses devoirs. Un appui sur le bouton met le linge de côté et Loomi passe au vert : les poubelles. Marc les sort et scanne son téléphone.", status: 'Poubelles faites', points: 'Marc +15 pts' },
+      { time: '20 h 45', badge: 'Lumière violette', dot: 'bg-signalViolet', led: 'bg-violet-500', title: 'Le linge revient.', desc: "Loomi repasse au violet. Tom étend la machine et scanne sa carte.", status: 'Linge fait', points: 'Tom +10 pts' },
+      { time: '21 h 30', badge: 'En veille', dot: 'bg-zinc-400', led: 'bg-zinc-300', title: 'Loomi se met en veille.', desc: "Plus rien n'est prévu ce soir. Claire n'a rien eu à rappeler.", status: '0 tâche restante', points: 'Bonne soirée' }
+    ];
+
+    const tabs = document.querySelectorAll('.bento-tab');
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const m = moments[Number(tab.dataset.idx)];
+        document.getElementById('scrubber-time').textContent = m.time;
+        document.getElementById('scrubber-badge').textContent = m.badge;
+        document.getElementById('scrubber-title').textContent = m.title;
+        document.getElementById('scrubber-desc').textContent = m.desc;
+        document.getElementById('scrubber-status').textContent = m.status;
+        document.getElementById('scrubber-points').textContent = m.points;
+        document.getElementById('scrubber-dot').className = 'w-2.5 h-2.5 rounded-full ' + m.dot;
+        document.getElementById('scrubber-led').className = 'h-3 w-full rounded-full transition-colors duration-300 pulse ' + m.led;
+        ['scrubber-title', 'scrubber-desc', 'scrubber-status', 'scrubber-points'].forEach(id => { const el = document.getElementById(id); el.classList.remove('swap'); void el.offsetWidth; el.classList.add('swap'); });
+
+        tabs.forEach((t, i) => {
+          if (i === Number(tab.dataset.idx)) {
+            t.className = 'bento-tab rounded-full px-5 py-2.5 text-sm font-semibold tabular-nums transition-colors bg-ink text-canvas';
+          } else {
+            t.className = 'bento-tab rounded-full px-5 py-2.5 text-sm font-semibold tabular-nums transition-colors bg-canvas text-ink border border-line hover:border-ink';
+          }
+        });
+      });
+    });
+
+    const form = document.getElementById('waitlist-c3'), email = document.getElementById('email-c3'), send = document.getElementById('send-c3'), ok = document.getElementById('ok-c3');
+    email.addEventListener('invalid', () => { email.classList.remove('shake'); void email.offsetWidth; email.classList.add('shake'); });
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (send.disabled) return;
+      send.disabled = true; send.textContent = 'Envoi…';
+      setTimeout(() => {
+        send.innerHTML = '<span class="material-symbols-outlined align-middle">check</span> Inscrit';
+        send.classList.add('swap');
+        ok.textContent = 'C’est noté. On vous écrit le jour de l’ouverture.'; ok.classList.add('swap');
+      }, 650);
+    });
+
+    // FAQ : ouverture et fermeture animées, une question ouverte à la fois
+    document.querySelectorAll('.faq').forEach(d => {
+      d.querySelector('summary').addEventListener('click', e => {
+        e.preventDefault();
+        if (d.open) { d.classList.remove('opened'); setTimeout(() => { d.open = false; }, 320); return; }
+        document.querySelectorAll('.faq[open]').forEach(o => { o.classList.remove('opened'); setTimeout(() => { o.open = false; }, 320); });
+        d.open = true; requestAnimationFrame(() => requestAnimationFrame(() => d.classList.add('opened')));
+      });
+    });
+
+    // Barre de navigation qui se resserre au scroll
+    const header = document.querySelector('header');
+    addEventListener('scroll', () => header.classList.toggle('scrolled', scrollY > 12), { passive: true });
+
+    // Apparition douce des blocs
+    const reveal = [
+      ...document.querySelectorAll('main > section:first-child h1, main > section:first-child p, main > section:first-child .flex.flex-wrap')
+    ].map((el, i) => [el, i * 0.12]);
+    ['#objet h2', '#objet h2 + p', '#soiree .text-center', '#soiree [role=tablist]', '#soiree .shadow-sm', '#prevenu > div'].forEach(q => document.querySelectorAll(q).forEach(el => reveal.push([el, 0])));
+    document.querySelectorAll('#foyer .grid > div').forEach((el, i) => reveal.push([el, i * 0.12]));
+    reveal.forEach(([el, d]) => { el.dataset.reveal = ''; el.style.setProperty('--d', d + 's'); });
+    const bars = [...document.querySelectorAll('.bar')]; bars.forEach(b => b.style.width = '0%');
+    const io = new IntersectionObserver((entries) => entries.forEach(en => {
+      if (!en.isIntersecting) return;
+      en.target.classList.add('in');
+      en.target.querySelectorAll('.bar').forEach((b, i) => setTimeout(() => b.style.width = b.dataset.w + '%', 250 + i * 120));
+      io.unobserve(en.target);
+    }), { threshold: 0.15 });
+    reveal.forEach(([el]) => io.observe(el));
+    document.querySelectorAll('#faq [data-reveal]').forEach((el, i) => { el.style.setProperty('--d', Math.min(i, 6) * 0.05 + 's'); io.observe(el); });
+  </script>
+
+
+
+  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+  <script type="module">
+    import * as THREE from 'three';
+    import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+    const canvas = document.getElementById('loomi3d');
+    const box = canvas.parentElement;
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.05;
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+    const scene = new THREE.Scene();
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    scene.environment = pmrem.fromScene(new RoomEnvironment(renderer), 0.04).texture;
+    const camera = new THREE.PerspectiveCamera(28, 1, 0.1, 100);
+
+    // Bois de chêne procédural (veines fines, quelques rayons médullaires)
+    function oak(w, h, vertical) {
+      const c = document.createElement('canvas'); c.width = w; c.height = h;
+      const g = c.getContext('2d'); const img = g.createImageData(w, h); const d = img.data;
+      const rnd = (x, y) => { const s = Math.sin(x * 127.1 + y * 311.7) * 43758.5453; return s - Math.floor(s); };
+      const noise = (x, y) => { const xi = Math.floor(x), yi = Math.floor(y), xf = x - xi, yf = y - yi;
+        const u = xf * xf * (3 - 2 * xf), v = yf * yf * (3 - 2 * yf);
+        const a = rnd(xi, yi), b = rnd(xi + 1, yi), c2 = rnd(xi, yi + 1), e = rnd(xi + 1, yi + 1);
+        return a + (b - a) * u + (c2 - a) * v + (a - b - c2 + e) * u * v; };
+      for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+        const X = vertical ? y : x, Y = vertical ? x : y;
+        const warp = noise(X / 180, Y / 40) * 9 + noise(X / 60, Y / 14) * 2.2;
+        const ring = Math.sin((Y / 7.5 + warp) * 1.0);
+        const fine = noise(X / 3, Y / 0.9) * 0.5;
+        let t = 0.55 + 0.25 * Math.pow(Math.abs(ring), 0.6) + 0.12 * fine + 0.08 * noise(X / 300, Y / 300);
+        if (noise(X / 22, Y / 2.2) > 0.86) t += 0.08;
+        const i = (y * w + x) * 4;
+        d[i] = 150 + 80 * t; d[i + 1] = 108 + 62 * t; d[i + 2] = 62 + 40 * t; d[i + 3] = 255;
+      }
+      g.putImageData(img, 0, 0);
+      const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
+      return tex;
+    }
+    const woodTop = new THREE.MeshStandardMaterial({ map: oak(1024, 1024, false), roughness: 0.62, metalness: 0 });
+    const sideTex = oak(1024, 256, true); sideTex.wrapS = THREE.RepeatWrapping; sideTex.repeat.set(3, 1);
+    const woodSide = new THREE.MeshStandardMaterial({ map: sideTex, roughness: 0.6, metalness: 0 });
+    const ceramic = new THREE.MeshPhysicalMaterial({ color: 0xF1EFEA, roughness: 0.78, clearcoat: 0.15, clearcoatRoughness: 0.6 });
+    const steel = new THREE.MeshStandardMaterial({ color: 0xd8d8d8, metalness: 1, roughness: 0.32 });
+
+    const loomi = new THREE.Group();
+    // Corps en céramique, coin bas arrondi
+    const H = 1.32, R = 1, rc = 0.14, pts = [new THREE.Vector2(0, 0)];
+    for (let i = 0; i <= 10; i++) { const a = -Math.PI / 2 + (i / 10) * (Math.PI / 2); pts.push(new THREE.Vector2(R - rc + Math.cos(a) * rc, rc + Math.sin(a) * rc)); }
+    pts.push(new THREE.Vector2(R, H)); pts.push(new THREE.Vector2(0, H));
+    const body = new THREE.Mesh(new THREE.LatheGeometry(pts, 128), ceramic);
+    body.castShadow = true; body.receiveShadow = true; loomi.add(body);
+
+    // Bande lumineuse
+    const ledMat = new THREE.MeshBasicMaterial({ color: 0x4F8BFF, toneMapped: false });
+    const led = new THREE.Mesh(new THREE.CylinderGeometry(1.006, 1.006, 0.028, 128, 1, true), ledMat);
+    led.position.y = H + 0.02; loomi.add(led);
+    const glow = new THREE.PointLight(0x4F8BFF, 1.6, 2.4, 2); glow.position.set(0, H - 0.05, 0.9); loomi.add(glow);
+
+    // Couvercle en chêne
+    const lidH = 0.3;
+    const lid = new THREE.Mesh(new THREE.CylinderGeometry(1.03, 1.03, lidH, 128), [woodSide, woodTop, woodTop]);
+    lid.position.y = H + 0.034 + lidH / 2; lid.castShadow = true; loomi.add(lid);
+    const rim = new THREE.Mesh(new THREE.TorusGeometry(1.0, 0.03, 16, 128), woodSide);
+    rim.rotation.x = Math.PI / 2; rim.position.y = lid.position.y + lidH / 2 - 0.002; loomi.add(rim);
+
+    // Bouton d'annonce vocale
+    const btn = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.17, 0.09, 64), steel);
+    btn.position.y = lid.position.y + lidH / 2 + 0.045; btn.castShadow = true; loomi.add(btn);
+
+    // Lecteur NFC sur la face : le détail asymétrique qui rend la rotation lisible
+    const nc = document.createElement('canvas'); nc.width = nc.height = 512; const ng = nc.getContext('2d');
+    ng.fillStyle = 'rgba(0,0,0,0.07)'; ng.beginPath(); ng.arc(256, 256, 200, 0, Math.PI * 2); ng.fill();
+    ng.strokeStyle = 'rgba(60,55,50,0.55)'; ng.lineCap = 'round';
+    [[46, 18], [96, 16], [146, 14]].forEach(([r, lw]) => { ng.lineWidth = lw; ng.beginPath(); ng.arc(186, 256, r, -0.85, 0.85); ng.stroke(); });
+    ng.fillStyle = 'rgba(60,55,50,0.55)'; ng.beginPath(); ng.arc(186, 256, 16, 0, Math.PI * 2); ng.fill();
+    const nfcTex = new THREE.CanvasTexture(nc); nfcTex.colorSpace = THREE.SRGBColorSpace;
+    const nfc = new THREE.Mesh(new THREE.CylinderGeometry(1.004, 1.004, 0.44, 32, 1, true, -0.22, 0.44),
+      new THREE.MeshStandardMaterial({ map: nfcTex, transparent: true, roughness: 0.9 }));
+    nfc.position.y = 0.62; loomi.add(nfc);
+
+    const side = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.075, 0.08, 40), steel);
+    side.rotation.z = Math.PI / 2; side.position.set(Math.sin(1.9) * 1.01, 0.95, Math.cos(1.9) * 1.01);
+    side.rotation.y = 1.9 - Math.PI / 2; side.castShadow = true; loomi.add(side);
+    const tilt = new THREE.Group(); tilt.rotation.set(0.28, 0, -0.32); tilt.position.y = 0.1;
+    loomi.position.y = -0.85; tilt.add(loomi); scene.add(tilt);
+
+    // Sol invisible qui reçoit l'ombre
+    const ground = new THREE.Mesh(new THREE.PlaneGeometry(12, 12), new THREE.ShadowMaterial({ opacity: 0.22 }));
+    ground.rotation.x = -Math.PI / 2; ground.position.y = -0.85; ground.receiveShadow = true;
+
+    const key = new THREE.DirectionalLight(0xfff1e6, 2.2); key.position.set(-3, 5, 3); key.castShadow = true;
+    key.shadow.mapSize.set(2048, 2048); key.shadow.radius = 6; key.shadow.camera.near = 1; key.shadow.camera.far = 15;
+    Object.assign(key.shadow.camera, { left: -3, right: 3, top: 3, bottom: -3 });
+    scene.add(key);
+    scene.add(new THREE.HemisphereLight(0xffe2d0, 0xb9b4f2, 0.6));
+
+    // Une couleur et une orientation par feature
+    const feats = [
+      { c: 0x4F8BFF, css: '#4F8BFF', txt: 'Bleu : la vaisselle' },
+      { c: 0x2FD27A, css: '#2FD27A', txt: 'Vert : les poubelles' },
+      { c: 0x9B6BFF, css: '#9B6BFF', txt: 'Violet : le linge' },
+      { c: 0xFF7A3D, css: '#FF7A3D', txt: 'Orange : aérer les chambres' }
+    ].map(f => ({ ...f, col: new THREE.Color(f.c) }));
+    const dot = document.getElementById('hero-dot'), cap = document.getElementById('hero-cap');
+    const wrap = document.getElementById('feat-wrap'), cards = [...document.querySelectorAll('.feat')];
+    let shown = -1;
+
+    function resize() {
+      const w = box.clientWidth, h = box.clientHeight;
+      renderer.setSize(w, h, false);
+      camera.aspect = w / h;
+      const narrow = w / h < 1;
+      camera.position.set(0, narrow ? 3.2 : 2.6, narrow ? 9.6 : 8.2);
+      camera.lookAt(0, 0.1, 0);
+      camera.updateProjectionMatrix();
+      dirty = true;
+    }
+    let target = 0, angle = 0, dirty = true, active = 0;
+    const view = document.getElementById('feat-view'), list = document.getElementById('feat-list');
+    const steps = document.getElementById('feat-steps');
+    steps.innerHTML = cards.map(() => '<i></i>').join('');
+    const pips = [...steps.children];
+    function onScroll() {
+      const r = wrap.getBoundingClientRect(), vh = innerHeight;
+      const p = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - vh)));
+      target = p * Math.PI * 2;
+      // Position fractionnaire dans la liste, avec un petit palier au début et à la fin
+      const f = Math.min(cards.length - 1, Math.max(0, (p * 1.15 - 0.075) * (cards.length - 1)));
+      const i0 = Math.floor(f), i1 = Math.min(cards.length - 1, i0 + 1), t = f - i0;
+      const cy = c => c.offsetTop + c.offsetHeight / 2;
+      const y = cy(cards[i0]) + (cy(cards[i1]) - cy(cards[i0])) * t;
+      list.style.transform = `translate3d(0, ${view.clientHeight / 2 - y}px, 0)`;
+      active = Math.round(f);
+      cards.forEach((c, i) => { c.style.opacity = Math.max(0.25, 1 - Math.abs(i - f) * 0.75); });
+      pips.forEach((d, i) => d.classList.toggle('on', i === active));
+      cards.forEach((c, i) => c.classList.toggle('is-on', i === active));
+      dirty = true;
+    }
+    addEventListener('resize', onScroll);
+    // Micro-interactions sur l'objet : il suit la souris et se fait tourner à la main
+    const lb = document.getElementById('loomi-box'), pill = cap.parentElement;
+    let tx = 0, ty = 0, cx = 0, cy = 0, spin = 0, drag = null;
+    lb.addEventListener('pointermove', e => {
+      const r = lb.getBoundingClientRect();
+      tx = ((e.clientY - r.top) / r.height - 0.5) * 0.25; ty = ((e.clientX - r.left) / r.width - 0.5) * 0.3;
+      if (drag) { spin = drag.s + (e.clientX - drag.x) / 90; }
+      dirty = true;
+    });
+    lb.addEventListener('pointerleave', () => { tx = ty = 0; dirty = true; });
+    lb.addEventListener('pointerdown', e => { drag = { x: e.clientX, s: spin }; lb.classList.add('drag'); lb.setPointerCapture(e.pointerId); });
+    const endDrag = () => { drag = null; lb.classList.remove('drag'); };
+    lb.addEventListener('pointerup', endDrag); lb.addEventListener('pointercancel', endDrag);
+    const near = (a, b) => Math.abs(a - b) < 1e-4;
+    function tick() {
+      requestAnimationFrame(tick);
+      const goal = target + spin;
+      const ledDone = near(ledMat.color.r, feats[active].col.r) && near(ledMat.color.g, feats[active].col.g) && near(ledMat.color.b, feats[active].col.b);
+      if (!dirty && near(goal, angle) && near(cx, tx) && near(cy, ty) && ledDone) return;
+      angle += (goal - angle) * 0.12; if (near(goal, angle)) angle = goal;
+      cx += (tx - cx) * 0.08; cy += (ty - cy) * 0.08;
+      loomi.rotation.y = angle;
+      tilt.rotation.x = 0.28 + cx; tilt.rotation.z = -0.32 - cy * 0.6; tilt.rotation.y = cy;
+      ledMat.color.lerp(feats[active].col, 0.15); glow.color.copy(ledMat.color);
+      if (active !== shown) { shown = active; dot.style.background = feats[active].css; cap.textContent = feats[active].txt; pill.classList.remove('pop'); void pill.offsetWidth; pill.classList.add('pop'); }
+      renderer.render(scene, camera);
+      dirty = !(near(goal, angle) && near(cx, tx) && near(cy, ty));
+    }
+    new ResizeObserver(resize).observe(box);
+    addEventListener('scroll', onScroll, { passive: true });
+    resize(); onScroll(); tick();
+  </script>
+
+</body></html>
