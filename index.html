@@ -25,10 +25,11 @@
       #FFF3E6}
     .mesh-soft::after{content:"";position:absolute;inset:0;pointer-events:none;background-image:var(--grain);opacity:.4;mix-blend-mode:overlay;border-radius:inherit;z-index:0}
     .mesh-soft>*{position:relative;z-index:1}
-    /* Haut de page : même dégradé que les cartes de l'appli (rose en haut à gauche, crème, orange en bas à droite), grain conservé */
-    .hero-fondu{background:
-      radial-gradient(70% 95% at 100% 100%, #FFBE7A 0%, rgba(255,190,122,.65) 35%, rgba(255,190,122,0) 75%),
-      linear-gradient(135deg, #FCE0E5 0%, #FFEDE3 45%, #FFF0E4 70%, #FFE2C2 100%)}
+    /* Haut de page : illustration (deux taches orange, centre clair rosé). Image lissée et légère, le grain vient de .mesh-soft::after.
+       800 px sur mobile, 1100 px sur ordinateur, 1800 px sur écran haute densité */
+    .hero-fondu{background:url("img/fond-hero-1100.webp") center/cover no-repeat,#FDEBE4;
+      background:image-set(url("img/fond-hero-1100.webp") 1x,url("img/fond-hero-1800.webp") 2x) center/cover no-repeat,#FDEBE4}
+    @media (max-width:700px){.hero-fondu{background:url("img/fond-hero-800.webp") center/cover no-repeat,#FDEBE4}}
     .mesh-dark{position:relative;isolation:isolate;overflow:hidden;background:
       radial-gradient(55% 85% at 95% 100%, rgba(255,169,73,.9), transparent 70%),
       radial-gradient(40% 70% at 70% 0%, rgba(252,224,229,.35), transparent 70%),
