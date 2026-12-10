@@ -269,7 +269,7 @@
               <span id="scrubber-badge">Début de&nbsp;soirée</span>
             </div>
             <h3 id="scrubber-title" class="text-2xl sm:text-3xl font-bold text-ink leading-tight">
-              La&nbsp;table est débarrassée. Reste la&nbsp;vaisselle.
+              La&nbsp;table est débarrassée.<br>Reste la&nbsp;vaisselle.
             </h3>
             <p id="scrubber-desc" class="text-muted text-base leading-relaxed">
               D’habitude, une seule personne y&nbsp;pense et&nbsp;doit le&nbsp;rappeler. Le&nbsp;plus lourd, ce&nbsp;n’est pas de&nbsp;faire, c’est d’y penser. Ce&nbsp;soir, Loomi s’en charge en&nbsp;douceur.
@@ -338,7 +338,7 @@
             <span class="text-xs font-semibold text-signalBlue uppercase tracking-wider">L’application</span>
             <h2 class="mt-2 text-2xl sm:text-3xl font-bold text-ink">Organisation familiale&nbsp;: la&nbsp;semaine se&nbsp;prépare une seule fois.</h2>
             <p class="mt-3 text-muted leading-relaxed">
-              Le&nbsp;dimanche, vous choisissez les tâches, leurs couleurs et&nbsp;leurs horaires. Vous ne&nbsp;désignez personne&nbsp;: celui qui est disponible s’en occupe. Le&nbsp;reste du&nbsp;foyer vous rejoint en&nbsp;scannant un&nbsp;QR&nbsp;code.
+              Le&nbsp;dimanche, prenez quelques minutes pour choisir les tâches, leurs couleurs et&nbsp;leurs horaires. Inutile de&nbsp;désigner qui que ce&nbsp;soit&nbsp;: chacun s’en charge quand il&nbsp;est disponible. Toute la&nbsp;famille vous rejoint en&nbsp;scannant un&nbsp;QR&nbsp;code.
             </p>
           </div>
           <div class="bg-canvas rounded-2xl border border-line p-5">
@@ -372,7 +372,7 @@
             <span class="text-xs font-semibold text-signalGreen uppercase tracking-wider">Sans classement</span>
             <h2 class="mt-2 text-2xl sm:text-3xl font-bold text-ink">Le&nbsp;partage des tâches enfin visible, en&nbsp;couple comme en&nbsp;famille.</h2>
             <p class="mt-3 text-muted leading-relaxed">
-              Le&nbsp;bilan montre la&nbsp;part de&nbsp;chacun, sans points ni&nbsp;podium. De&nbsp;quoi en&nbsp;parler calmement, avec des faits plutôt qu’avec des reproches.
+              Chaque semaine, le&nbsp;bilan montre la&nbsp;part de&nbsp;chacun, sans points ni&nbsp;podium. Chacun voit ce&nbsp;qu’il apporte au&nbsp;foyer, et&nbsp;on&nbsp;en&nbsp;parle sereinement.
             </p>
           </div>
           <div class="bg-canvas rounded-2xl border border-line p-5">
@@ -524,7 +524,7 @@
 
   <script>
     const moments = [
-      { time: '18\u00A0h\u00A042', badge: 'Début de\u00A0soirée', dot: 'bg-amber-500', led: 'bg-amber-400', title: 'La\u00A0table est débarrassée. Reste la\u00A0vaisselle.', desc: "D’habitude, une seule personne y\u00A0pense et\u00A0doit le\u00A0rappeler. Le\u00A0plus lourd, ce\u00A0n’est pas de\u00A0faire, c’est d’y penser. Ce\u00A0soir, Loomi s’en charge en\u00A0douceur.", status: '3\u00A0tâches ce\u00A0soir', points: 'Toute la\u00A0famille' },
+      { time: '18\u00A0h\u00A042', badge: 'Début de\u00A0soirée', dot: 'bg-amber-500', led: 'bg-amber-400', title: 'La\u00A0table est débarrassée.<br>Reste la\u00A0vaisselle.', desc: "D’habitude, une seule personne y\u00A0pense et\u00A0doit le\u00A0rappeler. Le\u00A0plus lourd, ce\u00A0n’est pas de\u00A0faire, c’est d’y penser. Ce\u00A0soir, Loomi s’en charge en\u00A0douceur.", status: '3\u00A0tâches ce\u00A0soir', points: 'Toute la\u00A0famille' },
       { time: '19\u00A0h\u00A005', badge: 'Lumière bleue', dot: 'bg-signalBlue', led: 'bg-signalBlue', title: "Loomi s’allume en\u00A0bleu.", desc: "Bleu, c’est la\u00A0vaisselle. Elle a\u00A0été prévue dimanche dans l’appli. Pas besoin de\u00A0la\u00A0demander\u00A0: la\u00A0lumière se\u00A0voit depuis le\u00A0canapé.", status: 'Vaisselle à\u00A0faire', points: 'Visible du\u00A0canapé' },
       { time: '19\u00A0h\u00A031', badge: 'Carte scannée', dot: 'bg-signalGreen', led: 'bg-signalBlue', title: "Une carte, et\u00A0c’est fait.", desc: "Un\u00A0des enfants passe sa\u00A0carte sur Loomi. Un\u00A0petit son, la\u00A0vaisselle est notée, et\u00A0la\u00A0lumière passe à\u00A0la\u00A0suite.", status: 'Vaisselle faite', points: 'Validé par la\u00A0carte' },
       { time: '20\u00A0h\u00A010', badge: 'Tâche reportée', dot: 'bg-signalGreen', led: 'bg-emerald-500', title: 'Le\u00A0linge attendra un\u00A0peu.', desc: "Les devoirs passent d’abord. Un\u00A0appui sur le\u00A0bouton, et\u00A0Loomi passe au\u00A0vert\u00A0: les poubelles. Elles sont sorties et\u00A0validées dans l’appli.", status: 'Poubelles faites', points: "Validé dans l’appli" },
@@ -538,7 +538,7 @@
         const m = moments[Number(tab.dataset.idx)];
         document.getElementById('scrubber-time').textContent = m.time;
         document.getElementById('scrubber-badge').textContent = m.badge;
-        document.getElementById('scrubber-title').textContent = m.title;
+        document.getElementById('scrubber-title').innerHTML = m.title;
         document.getElementById('scrubber-desc').textContent = m.desc;
         document.getElementById('scrubber-status').textContent = m.status;
         document.getElementById('scrubber-points').textContent = m.points;
