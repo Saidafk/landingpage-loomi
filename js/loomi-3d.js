@@ -65,6 +65,10 @@ new GLTFLoader().load(new URL('../img/loomi.glb', import.meta.url).href, gltf =>
   // L'ombre tourne avec l'objet : allongée dans sa largeur, étroite dans son épaisseur
   const W = b.max.x - b.min.x, D = b.max.z - b.min.z;
   const sh = blobShadow(W * 1.25, D * 1.9); sh.position.set(0, -H / 2 - 0.001, (b.min.z + b.max.z) / 2); spinG.add(sh);
+  // Envoie les textures et compile les shaders tout de suite (pendant le préchargement),
+  // pour éviter un à-coup au premier affichage de la section
+  model.traverse(o => { if (o.isMesh) [].concat(o.material).forEach(m => ['map', 'normalMap'].forEach(k => m[k] && renderer.initTexture(m[k]))); });
+  renderer.compile(scene, camera);
   ready = true; resize();
 }, undefined, () => { /* l'image fixe reste affichée */ });
 
@@ -84,7 +88,7 @@ function resize() {
 
 // Un tour complet entre deux fonctionnalités, avec une pause de trois quarts sur chacune :
 // la couleur change pendant que l'objet montre son dos.
-const ease = t => { t = Math.min(1, Math.max(0, (t - 0.18) / 0.64)); return t * t * t * (t * (t * 6 - 15) + 10); };
+const ease = t => { t = Math.min(1, Math.max(0, (t - 0.1) / 0.8)); return t * t * (3 - 2 * t); };
 const turn = f => { const i = Math.floor(f); return (i + ease(f - i)) * Math.PI * 2; };
 angle = turn(S.f);
 
@@ -107,20 +111,26 @@ const end = () => { drag = null; box.classList.remove('drag'); };
 box.addEventListener('pointerup', end); box.addEventListener('pointercancel', end);
 
 const near = (a, b, e = 1e-4) => Math.abs(a - b) < e;
-let shown = false;
-function tick() {
+let shown = false, last = 0, slow = 0, pr = renderer.getPixelRatio();
+const damp = (k, dt) => 1 - Math.exp(-k * dt);
+function tick(now) {
   raf = 0;
+  const dt = last ? Math.min(0.05, (now - last) / 1000) : 1 / 60; last = now;
   const goal = turn(S.f) + spin, target = cols[S.active];
   const colDone = near(col.r, target.r, 2e-3) && near(col.g, target.g, 2e-3) && near(col.b, target.b, 2e-3);
-  if (!dirty && near(goal, angle) && near(cx, tx) && near(cy, ty) && colDone) return;
-  angle += (goal - angle) * 0.12; if (near(goal, angle)) angle = goal;
-  cx += (tx - cx) * 0.08; cy += (ty - cy) * 0.08;
-  col.lerp(target, 0.15);
+  if (!dirty && near(goal, angle) && near(cx, tx) && near(cy, ty) && colDone) { last = 0; return; }
+  angle += (goal - angle) * damp(9, dt); if (near(goal, angle)) angle = goal;
+  cx += (tx - cx) * damp(5, dt); cy += (ty - cy) * damp(5, dt);
+  col.lerp(target, damp(8, dt));
   spinG.rotation.y = angle;
   tilt.rotation.x = cx; tilt.rotation.y = cy;
   leds.forEach(m => m.emissive.copy(col));
   holeLight.color.copy(col);
   renderer.render(scene, camera);
+  // Si l'appareil n'arrive pas à suivre (moins de ~40 images/s pendant l'animation),
+  // on baisse un peu la définition pour garder une rotation fluide
+  slow = dt > 0.025 ? slow + 1 : Math.max(0, slow - 1);
+  if (shown && slow > 30 && pr > 1) { pr = Math.max(1, pr - 0.5); renderer.setPixelRatio(pr); slow = 0; resize(); }
   if (!shown) { shown = true; canvas.classList.add('ready'); setTimeout(() => { still.hidden = true; }, 450); }
   dirty = !(near(goal, angle) && near(cx, tx) && near(cy, ty) && colDone);
   wake();
