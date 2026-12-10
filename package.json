@@ -1,0 +1,13 @@
+{
+  "name": "loomi-landing",
+  "private": true,
+  "description": "Landing page Loomi (site statique). Seule la feuille de style est générée.",
+  "scripts": {
+    "css": "tailwindcss -i src/tailwind.css -o css/site.css --minify && node scripts/version-css.mjs",
+    "css:watch": "tailwindcss -i src/tailwind.css -o css/site.css --watch"
+  },
+  "devDependencies": {
+    "@tailwindcss/forms": "^0.5.11",
+    "tailwindcss": "^3.4.19"
+  }
+}
