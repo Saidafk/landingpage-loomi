@@ -580,10 +580,6 @@
     addEventListener('scroll', () => header.classList.toggle('scrolled', scrollY > 12), { passive: true });
 
   </script>
-
-
-
-  <script type="importmap">{"imports":{"three":"./js/vendor/three/three.module.min.js","three/addons/environments/RoomEnvironment.js":"./js/vendor/three/RoomEnvironment.js","three/addons/loaders/GLTFLoader.js":"./js/vendor/three/GLTFLoader.js"}}</script>
   <script>
     // Fonctionnalités de l'objet : défilement épinglé, légende et halo. Marche aussi sans la 3D.
     (() => {
@@ -627,7 +623,7 @@
       addEventListener('resize', onScroll);
       onScroll();
 
-      // La 3D (three.js environ 140 Ko compressé, plus le modèle img/loomi.glb) n'est chargée qu'à l'approche de la section.
+      // Les rendus de l'objet qui tourne (environ 570 Ko) ne sont chargés qu'à l'approche de la section.
       // Jamais si l'utilisateur réduit les animations, économise ses données ou a une connexion lente :
       // l'image fixe reste alors affichée.
       const c = navigator.connection;
@@ -636,7 +632,7 @@
         const io = new IntersectionObserver(es => {
           if (!es.some(e => e.isIntersecting)) return;
           io.disconnect();
-          import('./js/loomi3d.js').catch(() => {});
+          const sc = document.createElement('script'); sc.src = 'js/loomi-tour.js'; document.body.appendChild(sc);
         }, { rootMargin: '150px 0px' });
         io.observe(document.getElementById('loomi-box'));
       }
