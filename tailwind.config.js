@@ -22,8 +22,8 @@ module.exports = {
         lime: '#E3EE8B'
       },
       fontFamily: {
-        sans: ['"Plus Jakarta Sans"', '"Inter"', 'system-ui', 'sans-serif'],
-        display: ['"Poiret One"', 'system-ui', 'sans-serif']
+        sans: ['"Inter Tight"', 'system-ui', 'sans-serif'],
+        titre: ['"Schibsted Grotesk"', '"Inter Tight"', 'system-ui', 'sans-serif']
       }
     }
   },

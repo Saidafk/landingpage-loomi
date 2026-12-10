@@ -94,7 +94,7 @@ Cela remplacera aussi le `[Prénom Nom]` et le `contact@exemple.fr` encore prés
 **À tester :** dans Chrome, ouvrez les outils de développement, onglet Réseau, et choisissez le profil « 3G ». Rechargez la page et chronométrez l'affichage du texte. Activez aussi l'option « Économiseur de données » du navigateur : l'objet 3D ne doit pas se charger.
 
 **Texte proposé :**
-> Le site est utilisable avec une connexion de 512 kbit/s ou une connexion 3G : la page d'accueil pèse environ 90 Ko au chargement. Sur une connexion lente, ou quand l'économiseur de données est activé, l'objet 3D n'est pas chargé et une image fixe de 10 Ko le remplace. Test réalisé le [À COMPLÉTER : date], texte lisible après [À COMPLÉTER : N] secondes.
+> Le site est utilisable avec une connexion de 512 kbit/s ou une connexion 3G : la page d'accueil pèse environ 140 Ko au chargement. Sur une connexion lente, ou quand l'économiseur de données est activé, l'objet 3D n'est pas chargé et une image fixe de 10 Ko le remplace. Test réalisé le [À COMPLÉTER : date], texte lisible après [À COMPLÉTER : N] secondes.
 
 **Qui :** dev front
 
