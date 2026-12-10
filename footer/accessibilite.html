@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Déclaration d'accessibilité – Loomi</title>
+  <meta name="description" content="Déclaration d'accessibilité du site Loomi : état de conformité au RGAA, contenus non accessibles, contact et voies de recours.">
+
+  <link rel="stylesheet" href="../css/site.css?v=a17facd1e1">
+  <style>
+    /* Focus visible et constant sur tous les éléments interactifs */
+    :focus-visible { outline: 2px solid #111113; outline-offset: 3px; }
+    /* Les ancres ne passent pas sous le header fixe */
+    html { scroll-padding-top: 6rem; }
+    .titre-marque { font-family: "Poiret One", system-ui, sans-serif; text-transform: lowercase; letter-spacing: 0; }
+  </style>
+</head>
+
+<body class="bg-canvas text-ink font-sans antialiased">
+
+  <a href="#contenu"
+     class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-white">
+    Aller au contenu
+  </a>
+
+  <header class="sticky top-4 z-30 px-4 sm:px-6">
+    <div class="max-w-[69rem] mx-auto h-14 px-5 rounded-full bg-canvas/95 backdrop-blur border border-line shadow-sm flex items-center justify-between gap-4">
+      <a href="../" class="flex items-center">
+        <img src="../img/logo-loomi.svg" class="h-7 w-auto" width="81" height="28" alt="Loomi, retour à l'accueil">
+      </a>
+      <a href="../#prevenu" class="inline-flex items-center h-9 px-4 rounded-full bg-ink text-white text-sm font-semibold">
+        Être prévenu
+      </a>
+    </div>
+  </header>
+
+  <main id="contenu" tabindex="-1" class="px-4 sm:px-6 py-16 sm:py-20">
+    <article class="max-w-3xl mx-auto">
+
+      <h1 class="titre-marque text-4xl sm:text-5xl font-bold leading-tight text-ink">Déclaration d'accessibilité</h1>
+
+      <p class="mt-6 text-lg leading-relaxed text-muted">
+        Luminésens s'engage à rendre le site de Loomi accessible conformément à l'article 47 de la loi n° 2005-102 du 11 février 2005.
+      </p>
+      <p class="mt-4 leading-relaxed">
+        Cette déclaration d'accessibilité s'applique au site <a href="../" class="underline underline-offset-4 decoration-1 hover:decoration-2">landingpage-loomi.vercel.app</a>.
+      </p>
+
+      <!-- État de conformité -->
+      <section aria-labelledby="etat" class="mt-14">
+        <h2 id="etat" class="titre-marque text-3xl sm:text-4xl font-bold text-ink">État de conformité</h2>
+        <p class="mt-5 leading-relaxed">
+          Le site de Loomi est <strong>partiellement conforme</strong> avec le référentiel général d'amélioration de l'accessibilité (RGAA), version 4.1.2, en raison des non-conformités énumérées ci-dessous.
+        </p>
+      </section>
+
+      <!-- Résultats des tests -->
+      <section aria-labelledby="resultats" class="mt-14">
+        <h2 id="resultats" class="titre-marque text-3xl sm:text-4xl font-bold text-ink">Résultats des tests</h2>
+        <p class="mt-5 leading-relaxed">
+          L'évaluation interne réalisée le 9 décembre 2026 estime qu'environ <strong>85 % des critères applicables du RGAA</strong> sont respectés.
+        </p>
+        <ul class="mt-4 list-disc pl-6 space-y-2 leading-relaxed">
+          <li>Nombre de critères non conformes relevés : 7</li>
+          <li>Niveau visé : AA</li>
+        </ul>
+        <p class="mt-4 text-sm leading-relaxed text-muted">
+          Ce taux est une estimation issue d'un pré-audit. Il sera remplacé par le résultat d'un audit complet des 106 critères du RGAA.
+        </p>
+      </section>
+
+      <!-- Contenus non accessibles -->
+      <section aria-labelledby="non-accessibles" class="mt-14">
+        <h2 id="non-accessibles" class="titre-marque text-3xl sm:text-4xl font-bold text-ink">Contenus non accessibles</h2>
+
+        <h3 class="mt-8 text-xl font-bold">Non-conformités</h3>
+        <p class="mt-3 leading-relaxed">Les contenus listés ci-dessous ne sont pas accessibles pour les raisons suivantes :</p>
+        <ul class="mt-4 list-disc pl-6 space-y-3 leading-relaxed">
+          <li>Le titre et le texte d'introduction du haut de page, ainsi que l'étiquette « Accessibilité », n'ont pas un contraste suffisant avec leur fond (critère 3.2).</li>
+          <li>La frise « Une soirée chez les Martin » n'indique pas aux technologies d'assistance quel moment est sélectionné, et le changement de contenu n'est pas annoncé (critère 7.1).</li>
+          <li>Dans cette même frise, le moment sélectionné n'est signalé que par la couleur (critère 3.1).</li>
+          <li>Des icônes décoratives sont lues par les lecteurs d'écran (critère 1.2).</li>
+          <li>L'illustration 3D de Loomi n'a pas d'alternative textuelle restituée de façon fiable (critère 1.1).</li>
+          <li>La page ne propose pas de lien d'évitement vers le contenu principal (critère 12.7).</li>
+          <li>La bordure du champ d'inscription à la liste d'attente n'est pas assez contrastée (critère 3.3).</li>
+        </ul>
+        <p class="mt-4 leading-relaxed">Les corrections de ces non-conformités sont en cours.</p>
+
+        <h3 class="mt-8 text-xl font-bold">Dérogations pour charge disproportionnée</h3>
+        <p class="mt-3 leading-relaxed">Aucune.</p>
+
+        <h3 class="mt-8 text-xl font-bold">Contenus non soumis à l'obligation d'accessibilité</h3>
+        <p class="mt-3 leading-relaxed">Aucun.</p>
+      </section>
+
+      <!-- Établissement de la déclaration -->
+      <section aria-labelledby="etablissement" class="mt-14">
+        <h2 id="etablissement" class="titre-marque text-3xl sm:text-4xl font-bold text-ink">Établissement de cette déclaration</h2>
+        <p class="mt-5 leading-relaxed">Cette déclaration a été établie le 9 décembre 2026.</p>
+
+        <h3 class="mt-8 text-xl font-bold">Technologies utilisées pour la réalisation du site</h3>
+        <ul class="mt-3 list-disc pl-6 space-y-2 leading-relaxed">
+          <li>HTML5</li>
+          <li>CSS (généré avec Tailwind CSS)</li>
+          <li>JavaScript (dont l'illustration 3D affichée dans un élément canvas)</li>
+        </ul>
+
+        <h3 class="mt-8 text-xl font-bold">Environnement de test</h3>
+        <ul class="mt-3 list-disc pl-6 space-y-2 leading-relaxed">
+          <li>Navigateur : Google Chrome sur macOS</li>
+          <li>Navigation au clavier seul</li>
+        </ul>
+
+        <h3 class="mt-8 text-xl font-bold">Outils utilisés pour évaluer l'accessibilité</h3>
+        <ul class="mt-3 list-disc pl-6 space-y-2 leading-relaxed">
+          <li>Arbre d'accessibilité et inspecteur de Chrome DevTools</li>
+          <li>Calcul des rapports de contraste à partir des couleurs du site</li>
+        </ul>
+
+        <h3 class="mt-8 text-xl font-bold">Pages du site ayant fait l'objet de la vérification de conformité</h3>
+        <ul class="mt-3 list-disc pl-6 space-y-2 leading-relaxed">
+          <li><a href="../" class="underline underline-offset-4 decoration-1 hover:decoration-2">Accueil</a> (page unique du site)</li>
+        </ul>
+      </section>
+
+      <!-- Retour d'information et contact -->
+      <section aria-labelledby="contact" class="mt-14">
+        <h2 id="contact" class="titre-marque text-3xl sm:text-4xl font-bold text-ink">Retour d'information et contact</h2>
+        <p class="mt-5 leading-relaxed">
+          Si vous n'arrivez pas à accéder à un contenu ou à un service, vous pouvez nous contacter pour être orienté vers une alternative accessible ou obtenir le contenu sous une autre forme.
+        </p>
+        <!-- À COMPLÉTER : remplacer l'adresse ci-dessous par l'adresse de contact réelle -->
+        <ul class="mt-4 list-disc pl-6 space-y-2 leading-relaxed">
+          <li>Par e-mail : <a href="mailto:contact@exemple.fr" class="underline underline-offset-4 decoration-1 hover:decoration-2">contact@exemple.fr</a></li>
+        </ul>
+        <p class="mt-4 leading-relaxed">Nous nous engageons à vous répondre sous 7 jours ouvrés.</p>
+      </section>
+
+      <!-- Voies de recours -->
+      <section aria-labelledby="recours" class="mt-14">
+        <h2 id="recours" class="titre-marque text-3xl sm:text-4xl font-bold text-ink">Voies de recours</h2>
+        <p class="mt-5 leading-relaxed">Cette procédure est à utiliser dans le cas suivant.</p>
+        <p class="mt-4 leading-relaxed">
+          Vous avez signalé au responsable du site un défaut d'accessibilité qui vous empêche d'accéder à un contenu ou à un des services, et vous n'avez pas obtenu de réponse satisfaisante. Vous êtes alors en droit de faire parvenir vos doléances ou une demande de saisine au Défenseur des droits.
+        </p>
+        <p class="mt-4 leading-relaxed">Plusieurs moyens sont à votre disposition :</p>
+        <ul class="mt-4 list-disc pl-6 space-y-3 leading-relaxed">
+          <li><a href="https://formulaire.defenseurdesdroits.fr/" class="underline underline-offset-4 decoration-1 hover:decoration-2">Écrire un message au Défenseur des droits</a></li>
+          <li><a href="https://www.defenseurdesdroits.fr/saisir/delegues" class="underline underline-offset-4 decoration-1 hover:decoration-2">Contacter le délégué du Défenseur des droits dans votre région</a></li>
+          <li>Appeler le <a href="tel:+33969390000" class="underline underline-offset-4 decoration-1 hover:decoration-2">09&nbsp;69&nbsp;39&nbsp;00&nbsp;00</a></li>
+          <li>
+            Envoyer un courrier par la poste (gratuit, ne pas mettre de timbre) :
+            <address class="not-italic mt-2">
+              Défenseur des droits<br>
+              Libre réponse 71120<br>
+              75342 Paris CEDEX 07
+            </address>
+          </li>
+        </ul>
+      </section>
+
+    </article>
+  </main>
+
+  <footer class="border-t border-line bg-pearl/60 text-sm text-muted">
+    <div class="max-w-6xl mx-auto px-6 pt-14 pb-8">
+      <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1.3fr_1fr]">
+        <div>
+          <a href="../" class="inline-flex"><img src="../img/logo-loomi.svg" class="logo h-7 w-auto" width="81" height="28" alt="Loomi, accueil"></a>
+          <p class="mt-4 max-w-xs leading-relaxed">La lumière qui dit ce qu&#39;il reste à faire à la maison. Une lampe imaginée par Luminésens.</p>
+        </div>
+        <nav aria-labelledby="footer-produit">
+          <p id="footer-produit" class="text-xs font-semibold uppercase tracking-wider text-ink">Loomi</p>
+          <ul class="mt-4 space-y-3">
+            <li><a href="../#objet" class="hover:text-ink transition-colors">L&#39;objet</a></li>
+            <li><a href="../#soiree" class="hover:text-ink transition-colors">Une soirée</a></li>
+            <li><a href="../#foyer" class="hover:text-ink transition-colors">L&#39;application</a></li>
+            <li><a href="../#faq" class="hover:text-ink transition-colors">FAQ</a></li>
+          </ul>
+        </nav>
+        <nav aria-labelledby="footer-legal">
+          <p id="footer-legal" class="text-xs font-semibold uppercase tracking-wider text-ink">Informations</p>
+          <ul class="mt-4 space-y-3">
+            <li><a href="mentions-legales.html" class="hover:text-ink transition-colors">Mentions légales</a></li>
+            <li><a href="accessibilite.html" aria-current="page" class="text-ink underline underline-offset-4">Accessibilité : partiellement conforme</a></li>
+            <li><a href="ecoconception.html" class="hover:text-ink transition-colors">Écoconception : 50&nbsp;%</a></li>
+          </ul>
+        </nav>
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-wider text-ink">Contact</p>
+          <ul class="mt-4 space-y-3">
+            <li><a href="mailto:contact@exemple.fr" class="hover:text-ink transition-colors">contact@exemple.fr</a></li>
+            <li><a href="../#prevenu" class="hover:text-ink transition-colors">Être prévenu du lancement</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="mt-12 pt-6 border-t border-line flex flex-col-reverse sm:flex-row sm:items-center justify-between gap-3 text-xs">
+        <p>&copy; 2026 Luminésens. Tous droits réservés.</p>
+        <a href="#contenu" class="hover:text-ink transition-colors">Retour en haut &uarr;</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,10 @@
+/* Polices hébergées sur le site, sous-ensemble latin (suffisant pour le français) */
+@font-face{font-family:"Plus Jakarta Sans";font-style:normal;font-weight:400 800;font-display:swap;src:url("../fonts/plus-jakarta-sans-latin.woff2") format("woff2")}
+@font-face{font-family:"Poiret One";font-style:normal;font-weight:400;font-display:swap;src:url("../fonts/poiret-one-latin.woff2") format("woff2")}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Icônes SVG (remplacent la police d'icônes) : elles prennent la taille et la couleur du texte */
+.ico{display:inline-block;width:1em;height:1em;fill:currentColor;vertical-align:middle;flex-shrink:0}
