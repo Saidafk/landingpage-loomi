@@ -58,6 +58,12 @@
     .mesh-soft::after{content:"";position:absolute;inset:0;pointer-events:none;background-image:var(--grain);opacity:.4;mix-blend-mode:overlay;border-radius:inherit;z-index:0}
     .mesh-soft>*{position:relative;z-index:1}
     .hero-fondu{background:url("img/fondu-hero.webp") center/cover no-repeat,#FFF3E6}
+    /* Écrans P3 (Mac, iPhone) : orange plus vif que ce que le sRGB permet. Ignoré ailleurs. */
+    @media (color-gamut: p3){
+      .hero-fondu{background:
+        radial-gradient(42% 45% at 49% 46%, color(display-p3 1 .55 .05 / .45), color(display-p3 1 .55 .05 / 0) 100%),
+        url("img/fondu-hero.webp") center/cover no-repeat,#FFF3E6}
+    }
     .hero-fondu h1,.hero-fondu h1+p{color:#fff!important;text-shadow:0 1px 18px rgba(180,90,0,.35)}
     .mesh-dark{position:relative;isolation:isolate;overflow:hidden;background:
       radial-gradient(55% 85% at 95% 100%, rgba(255,169,73,.9), transparent 70%),
