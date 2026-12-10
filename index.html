@@ -159,7 +159,7 @@
               <div class="mesh mesh-fade absolute inset-0"></div>
               <div id="halo" class="halo" aria-hidden="true"></div>
               <canvas id="loomi3d" aria-hidden="true"></canvas>
-              <img id="loomi-still" src="img/loomi-objet.webp" width="800" height="800" loading="lazy" decoding="async" alt="Loomi : une lampe ronde en céramique blanche, avec un couvercle en chêne et une bande lumineuse bleue." class="absolute inset-0 z-[1] w-full h-full object-contain pointer-events-none">
+              <img id="loomi-still" src="img/loomi-objet.webp" width="800" height="800" loading="lazy" decoding="async" alt="Loomi : une lampe en forme d'anneau posée debout, au fini minéral mat, avec un lecteur NFC autour du trou central et un liseré lumineux bleu." class="absolute inset-0 z-[1] w-full h-full object-contain pointer-events-none">
               <div class="absolute left-1/2 -translate-x-1/2 bottom-2 z-[3] flex items-center gap-2.5 rounded-full bg-canvas/85 backdrop-blur whitespace-nowrap px-4 py-2.5 text-sm font-medium text-ink max-w-[calc(100%-2rem)]">
                 <span id="hero-dot" class="w-2.5 h-2.5 rounded-full shrink-0" style="background:#4F8BFF"></span>
                 <span id="hero-cap">Bleu : la&nbsp;vaisselle</span>
@@ -583,7 +583,7 @@
 
 
 
-  <script type="importmap">{"imports":{"three":"./js/vendor/three/three.module.min.js","three/addons/environments/RoomEnvironment.js":"./js/vendor/three/RoomEnvironment.js"}}</script>
+  <script type="importmap">{"imports":{"three":"./js/vendor/three/three.module.min.js","three/addons/environments/RoomEnvironment.js":"./js/vendor/three/RoomEnvironment.js","three/addons/loaders/GLTFLoader.js":"./js/vendor/three/GLTFLoader.js"}}</script>
   <script>
     // Fonctionnalités de l'objet : défilement épinglé, légende et halo. Marche aussi sans la 3D.
     (() => {
@@ -593,7 +593,7 @@
         { css: '#9B6BFF', txt: 'Violet : le\u00A0linge' },
         { css: '#FFA949', txt: 'Orange : aérer les chambres' }
       ];
-      const S = window.loomiFeat = { p: 0, active: 0, feats, onChange: null };
+      const S = window.loomiFeat = { p: 0, f: 0, active: 0, feats, onChange: null };
       const wrap = document.getElementById('feat-wrap'), cards = [...document.querySelectorAll('.feat')];
       const view = document.getElementById('feat-view'), list = document.getElementById('feat-list');
       const steps = document.getElementById('feat-steps');
@@ -620,14 +620,14 @@
           halo.style.setProperty('--halo', feats[active].css); dot.style.background = feats[active].css; cap.textContent = feats[active].txt;
           pill.classList.remove('pop'); void pill.offsetWidth; pill.classList.add('pop');
         }
-        S.p = p; S.active = active;
+        S.p = p; S.f = f; S.active = active;
         if (S.onChange) S.onChange();
       }
       addEventListener('scroll', onScroll, { passive: true });
       addEventListener('resize', onScroll);
       onScroll();
 
-      // La 3D (three.js, environ 140 Ko) n'est chargée qu'à l'approche de la section.
+      // La 3D (three.js environ 140 Ko compressé, plus le modèle img/loomi.glb) n'est chargée qu'à l'approche de la section.
       // Jamais si l'utilisateur réduit les animations, économise ses données ou a une connexion lente :
       // l'image fixe reste alors affichée.
       const c = navigator.connection;
