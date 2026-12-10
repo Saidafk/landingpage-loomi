@@ -28,7 +28,8 @@
             lime: '#E3EE8B'
           },
           fontFamily: {
-            sans: ['"Plus Jakarta Sans"', '"Inter"', 'system-ui', 'sans-serif']
+            sans: ['"Inter Tight"', 'system-ui', 'sans-serif'],
+            titre: ['"Schibsted Grotesk"', '"Inter Tight"', 'system-ui', 'sans-serif']
           }
         }
       }
@@ -36,7 +37,7 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600;700&amp;family=Schibsted+Grotesk:ital,wght@1,400;1,500&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@200..600,0..1&amp;display=block" rel="stylesheet">
   <style>
     .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; vertical-align: middle; }
@@ -110,9 +111,10 @@
       background:radial-gradient(closest-side,var(--halo,#4F8BFF) 0%,color-mix(in srgb,var(--halo,#4F8BFF) 55%,transparent) 35%,transparent 100%);
       filter:blur(30px);opacity:.75;transition:background .6s;animation:breathe 4.5s ease-in-out infinite;pointer-events:none;z-index:0}
     @keyframes breathe{0%,100%{opacity:.62;transform:translate(-50%,-50%) scale(.94)}50%{opacity:.85;transform:translate(-50%,-50%) scale(1.06)}}
-    @font-face{font-family:"Poiret One";src:url("fonts/PoiretOne-Regular.ttf") format("truetype");font-weight:400;font-style:normal;font-display:swap}
     .faq-q{font:inherit!important;letter-spacing:normal!important;line-height:inherit!important;text-transform:none!important;-webkit-text-stroke:0!important;margin:0}
-    h1,h2,h3{font-family:"Poiret One",system-ui,sans-serif!important;font-weight:400!important;text-transform:lowercase;letter-spacing:.03em!important;line-height:1.1!important;-webkit-text-stroke:.0632em currentColor;paint-order:stroke fill}
+    /* Titres : Schibsted Grotesk italique, sans majuscules. --titre-poids : 500 = Medium Italic, 400 = Italic */
+    :root{--titre-poids:500}
+    h1,h2,h3{font-family:"Schibsted Grotesk","Inter Tight",system-ui,sans-serif!important;font-style:italic;font-weight:var(--titre-poids)!important;text-transform:lowercase;letter-spacing:-.01em!important;line-height:1.1!important}
     h1{font-size:clamp(2.6rem,6vw,4.6rem)!important}
     h2{font-size:clamp(2rem,4.2vw,3.3rem)!important}
     h3{font-size:clamp(1.6rem,2.6vw,2.1rem)!important}
@@ -125,7 +127,7 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "Loomi", "description": "Loomi est une lampe connectée qui montre ce qu'il reste à faire à la maison, pour partager la charge mentale de la famille, avec 4 cartes NFC et l'appli de base gratuite.", "brand": {"@type": "Brand", "name": "Luminésens"}, "offers": {"@type": "Offer", "price": "99.00", "priceCurrency": "EUR", "availability": "https://schema.org/PreOrder"}}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Qu'est-ce que la charge mentale ?", "acceptedAnswer": {"@type": "Answer", "text": "C'est le fait de penser en permanence à tout ce qu'il faut faire pour la maison et la famille : anticiper, organiser, rappeler. Le plus lourd n'est pas de faire, c'est d'y penser. 84 % des mères en couple jugent leur charge mentale élevée (Ifop)."}}, {"@type": "Question", "name": "Comment réduire sa charge mentale au quotidien ?", "acceptedAnswer": {"@type": "Answer", "text": "En sortant la liste de sa tête pour la rendre visible à tous. Avec Loomi, vous préparez la semaine une seule fois dans l'appli. À l'heure prévue, Loomi s'allume dans la couleur de la tâche, et la personne disponible s'en charge : plus besoin de rappeler."}}, {"@type": "Question", "name": "Comment mieux partager les tâches dans le couple ?", "acceptedAnswer": {"@type": "Answer", "text": "En voyant qui fait quoi, avec des faits plutôt que des reproches. Chaque tâche validée sur Loomi est enregistrée, et le bilan de la semaine montre la part portée par chacun, sans points ni classement."}}, {"@type": "Question", "name": "Comment faire participer les enfants à la maison ?", "acceptedAnswer": {"@type": "Answer", "text": "Le mode enfant propose des tâches adaptées à l'âge. Chaque enfant a sa carte NFC et la scanne sur Loomi quand il a fini : pas besoin de smartphone."}}, {"@type": "Question", "name": "Comment fonctionne Loomi ?", "acceptedAnswer": {"@type": "Answer", "text": "Dans l'appli, vous programmez les tâches, leur couleur et leurs horaires. À l'heure prévue, Loomi s'allume de la bonne couleur. Celui qui s'en charge valide dans l'appli ou scanne sa carte sur Loomi, et Loomi passe à la suivante."}}, {"@type": "Question", "name": "Est-ce une appli d'organisation familiale de plus ?", "acceptedAnswer": {"@type": "Answer", "text": "Non. Loomi est un objet posé dans la maison, visible de tous, sans écran. L'appli sert seulement à préparer la semaine ; ensuite, Loomi rappelle à votre place, et seulement si la tâche n'est pas faite."}}, {"@type": "Question", "name": "Loomi enregistre-t-il ce qui se passe chez nous ?", "acceptedAnswer": {"@type": "Answer", "text": "Non. Loomi n'a ni caméra ni micro. Il note seulement qui a validé la tâche, et aucune donnée n'est revendue."}}, {"@type": "Question", "name": "Combien coûte Loomi ? Faut-il un abonnement ?", "acceptedAnswer": {"@type": "Answer", "text": "Loomi et ses 4 cartes NFC coûtent 99 € au lancement, puis 119 €. L'appli de base est gratuite ; le premium, à 3,99 € par mois, est facultatif. Une carte supplémentaire coûte 4,90 €."}}, {"@type": "Question", "name": "Quand Loomi sera-t-il disponible ?", "acceptedAnswer": {"@type": "Answer", "text": "La date de sortie n'est pas encore fixée. Laissez votre e-mail : les inscrits seront prévenus en premier et profiteront du prix de lancement."}}]}</script>
 </head>
-<body class="min-h-[1024px] bg-canvas text-ink font-sans antialiased" data-stitch-vh="min-h-[1024px]===min-h-screen">
+<body class="min-h-[1024px] bg-canvas text-ink font-sans font-light antialiased" data-stitch-vh="min-h-[1024px]===min-h-screen">
 
   <!-- Floating Pill Header -->
   <header class="sticky top-4 z-30 px-4 sm:px-6">
