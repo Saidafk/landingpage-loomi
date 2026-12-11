@@ -8,3 +8,6 @@
 
 /* Icônes SVG (remplacent la police d'icônes) : elles prennent la taille et la couleur du texte */
 .ico{display:inline-block;width:1em;height:1em;fill:currentColor;vertical-align:middle;flex-shrink:0}
+
+/* Case de la newsletter : coche couleur encre sur fond orange (la coche blanche par défaut ne se voyait pas) */
+.coche-encre:checked{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='%23111113' viewBox='0 0 16 16'%3E%3Cpath d='M12.207 4.793a1 1 0 0 1 0 1.414l-5 5a1 1 0 0 1-1.414 0l-2-2a1 1 0 0 1 1.414-1.414L6.5 9.086l4.293-4.293a1 1 0 0 1 1.414 0'/%3E%3C/svg%3E")}
